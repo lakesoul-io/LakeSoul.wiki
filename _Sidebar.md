@@ -1,5 +1,5 @@
 ## Language
-|[English]()     | [中文（简体）]()     |
+|[English](https://github.com/meta-soul/LakeSoul/wiki/Home)     | [中文（简体）](https://github.com/meta-soul/LakeSoul/wiki/Home-zh-CN)     |
 |------|-----|
 
 ## LakeSoul Docs
