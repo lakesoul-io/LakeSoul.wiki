@@ -1,11 +1,11 @@
 1、准备环境，替换cassandra_host为实际IP地址
-    import org.apache.spark.sql._
-    import spark.implicits._
-    import com.dmetasoul.lakesoul.tables.LakeSoulTable
-    val spark = SparkSession.builder.master("local")
-      .config("spark.dmetasoul.lakesoul.meta.host", "cassandra_host")
-      .config("spark.sql.extensions", "com.dmetasoul.lakesoul.sql.LakeSoulSparkSessionExtension")
-      .getOrCreate()
+`    import org.apache.spark.sql._`
+    `import spark.implicits._`
+    `import com.dmetasoul.lakesoul.tables.LakeSoulTable`
+    `val spark = SparkSession.builder.master("local")`
+      `.config("spark.dmetasoul.lakesoul.meta.host", "cassandra_host")`
+      `.config("spark.sql.extensions", "com.dmetasoul.lakesoul.sql.LakeSoulSparkSessionExtension")`
+      `.getOrCreate()`
 2、使用环境进行相关操作
     1) 创建表
         val df = Seq(("2021-01-01",1,"rice"),("2021-01-01",2,"bread")).toDF("date","id","name")
