@@ -7,7 +7,8 @@
       .config("spark.sql.extensions", "com.dmetasoul.lakesoul.sql.LakeSoulSparkSessionExtension")
       .getOrCreate()
 # 2、使用环境进行相关操作
-    ## 1) 创建表
+
+   ## 1) 创建表
         val df = Seq(("2021-01-01",1,"rice"),("2021-01-01",2,"bread")).toDF("date","id","name")
         val tablePath = "/opt/lakesoul"
         df.write
@@ -24,7 +25,7 @@
         val df2 = LakeSoulTable.forPath(tablePath).toDF
         df2.show
 
-    ## 3) 使用upsert更新 
+   ## 3) 使用upsert更新 
         val lakeSoulTable = LakeSoulTable.forPath(tablePath)
         val extraDF = Seq(("2021-01-01",3,"chicken")).toDF("date","id","name")
         lakeSoulTable.upsert(extraDF)
@@ -32,7 +33,7 @@
    ##  4) 使用update更新
         lakeSoulTable.update(col("date") > "2021-01-01", Map("data" -> lit("2021-01-02")))
 
-    ## 5) 带条件删除表内容或者直接删除整表
+   ## 5) 带条件删除表内容或者直接删除整表
         lakeSoulTable.delete("date='2021-01-01'")
         lakeSoulTable.delete()
 
