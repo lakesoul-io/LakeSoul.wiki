@@ -10,7 +10,7 @@
 
    ## 1) 创建表
         val df = Seq(("2021-01-01",1,"rice"),("2021-01-01",2,"bread")).toDF("date","id","name")
-        val tablePath = "/home/jovyan/test"
+        val tablePath = "/home/jovyan/lakesoul_tmp"
         df.write
           .mode("append")
           .format("lakesoul")
