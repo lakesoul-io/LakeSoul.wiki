@@ -1,4 +1,4 @@
-# 1、准备环境，替换cassandra_host为实际IP地址
+# 1、准备环境，替换cassandra_host为实际IP地址(若spark-shell环境已带参数，则忽略SparkSession.builder步骤)
     import org.apache.spark.sql._
     import spark.implicits._
     import com.dmetasoul.lakesoul.tables.LakeSoulTable
