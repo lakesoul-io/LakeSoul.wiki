@@ -31,13 +31,13 @@
         lakeSoulTable.upsert(extraDF)
 
    ##  4) 使用update更新
-        lakeSoulTable.update(col("date") > "2021-01-01", Map("data" -> lit("2021-01-02")))
+        lakeSoulTable.update(col("date") > "2021-01-01", Map("date" -> lit("2021-01-02")))
 
    ## 5) 带条件删除表内容或者直接删除整表
         lakeSoulTable.delete("date='2021-01-01'")
         lakeSoulTable.delete()
 
-    ## 6) 使用compaction 对增量文件进行带条件合并
+   ## 6) 使用compaction 对增量文件进行带条件合并
         //compaction on the specified partition
         lakeSoulTable.compaction("date='2021-01-01'")
         //compAction on all partitions of the table
