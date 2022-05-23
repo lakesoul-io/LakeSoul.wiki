@@ -23,7 +23,7 @@
         val df1 = spark.read.format("lakesoul").load(tablePath)
         //or
         val df2 = LakeSoulTable.forPath(tablePath).toDF
-        df2.show
+        df2.show()
 
    ## 3) 使用upsert更新 
         val lakeSoulTable = LakeSoulTable.forPath(tablePath)
