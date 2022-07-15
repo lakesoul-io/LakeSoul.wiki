@@ -282,16 +282,12 @@ Scenarios:
   - Shuffle and sort are not required when data from different partitions of the same table is joined on the hash keys
   - If two different tables have the same hash field type and number of fields, and the same hash bucket num, there is no need to shuffle and sort when they are joined  on the hash keys
 
-The test result shows that the efficiency of optimized join is 2.5 times that of Iceberg.
-
 ### 8.2 Intersect/Except on Hash Keys
 Scenarios:
   - Intersect/Except on hash keys for different partitions of the same table does not require shuffle, sort, and distinct
   - Intersect/Except on hash keys for different tables that have the same type and number of hash keys, and the same hash bucket num, there is no need to shuffle, sort, and distinct 
 
 In a range partition, the hash primary keys are unique, so the results of intersect or except are not repeated, so the subsequent operations do not need to deduplicate again. For example, you can directly `count` the number of data, without the need for `count distinc`.
-
-The test result shows that the efficiency of optimized intersect and except is 3.9 times and 3.6 times that of Iceberg respectively.
 
 ### 8.3 Code Examples
 ```scala

@@ -5,7 +5,7 @@ LakeSoul specializes in row and column level incremental upserts, high concurren
 To be specific, LakeSoul has the following characteristics:
 
 * Elastic framework: The computing and storage is completely separated. Without the need for fixed nodes and disks, the computing and storage has its own elastic capacity, and a lot of optimization for the cloud storage has done, like concurrency consistency in the object storage, incremental update and etc. With LakeSoul, there is no need to maintain fixed storage nodes, and the cost of object storage on cloud is only 1/10 of local disk, which greatly reduces storage and operation costs.
-* Efficient and scalable metadata management: LakeSoul uses external database to manage metadata, which can efficiently handle modification on metadata and support multiple concurrent writes. It solves the problems like slow metadata parsing after long running in data Lake systems which use files to maintain metadata, and can only be written at a single point.
+* Efficient and scalable metadata management: LakeSoul uses external database to manage metadata, which can efficiently handle modification on metadata and support multiple concurrent writes. It solves the problems like slow metadata parsing after long running in data Lake systems which use files to maintain metadata.
 * ACID transactions: Undo and Redo mechanism ensures that the committing are transactional and users will never see inconsistent data.
 * Multi-level partitioning and efficient upsert: LakeSoul supports range and hash partitioning, and a flexible upsert operation at row and column level. The upsert data are stored as delta files, which greatly improves the efficiency and concurrency of writing data, and the optimized merge scan provides efficient MergeOnRead performance.
 * Streaming and batch unification: Streaming Sink is supported in LakeSoul, which can handle streaming data ingesting, historical data filling in batch, interactive query and other scenarios simultaneously.
@@ -17,4 +17,4 @@ Application scenarios of LakeSoul:
 * Detailed query and update on a large time range with huge amount historical data, while hoping to maintain a low cost
 * The query is not fixed, and the resource consumption changes greatly, which is expected that the computing resources can be flexible and scalable independently
 * High concurrent writes are required, and metadata is too large for Delta Lake to meet performance requirements.
-* For data updates to primary keys, Hudi's MergeOnRead does not meet update performance requirements.
+* For data updates to primary keys, high write throughput is required.
