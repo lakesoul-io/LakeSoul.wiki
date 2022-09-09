@@ -10,7 +10,7 @@ If you would like to deploy a pg cluster, please refer to docs of YugabyteDB: ht
 ## PG Database Initialization
 First, you should connect to pg DB
 ```shell
-export PGPASSWORD='yugabyte';psql -U yugabyted  -h localhost -d postgres
+export PGPASSWORD='yugabyte';psql -U yugabyte  -h localhost -d postgres
 ```
 After connected to the pg DB, execute the following statement to create a database
 ```sql
